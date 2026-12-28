@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17"><meta name="color-scheme" content="dark"><meta name="description" content="Особистий штаб Арнольда. Проєкти, завдання, матеріали та журнал в одному місці.">
+<title>Arnold HQ · Штаб</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a2a3c'/%3E%3Cpath d='M10 48L30 12h7l17 36H42l-4-10H26l4-8h5l-2-6-13 24z' fill='%2368e4d7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="board.css"><link rel="stylesheet" href="panels.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="office.css"><link rel="stylesheet" href="assign.css"><link rel="stylesheet" href="camera.css"><link rel="stylesheet" href="office-shell.css"><link rel="stylesheet" href="office-fun.css"><link rel="stylesheet" href="monitor.css"><link rel="stylesheet" href="dialogue.css">
+<script src="data.js" defer></script><script src="board.js" defer></script><script src="panels.js" defer></script><script src="shell.js" defer></script><script src="roles.js" defer></script><script src="office-layout.js" defer></script><script src="camera.js" defer></script><script src="office.js" defer></script><script src="office-fun.js" defer></script><script src="assign.js" defer></script><script src="monitor.js" defer></script><script src="dialogue.js" defer></script><script src="arnold-actor.js" defer></script></head><body data-mode="office">
+<a class="skip-main" href="#main">До основного вмісту</a>
+<svg aria-hidden="true" class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3.5 3.5h7v7h-7zM14 3.5h6.5v7H14zM3.5 14h7v6.5h-7zM14 14h6.5v6.5H14z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 8v7m6-7v4"/></symbol>
+<symbol id="i-project" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V9h4.5M9 13h6m-6 3h4"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15zM8 9h8m-8 4h6m-6 3h4"/></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 13-4l3 2M20 3v5h-5m5 6a8 8 0 0 1-13 4l-3-2m0 5v-5h5"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-ne" viewBox="0 0 24 24"><path d="M6 18 18 6m-10 0h10v10"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/><path d="M10 10h4v4h-4z"/></symbol>
+<symbol id="i-layer" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+<header class="studio-bar"><div class="studio-bar-inner">
+<a class="studio-brand" href="#hq" aria-label="Arnold HQ: офіс"><svg aria-hidden="true" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#edb583" d="M1 10h4V8h4V6h4V4h6v2h4v2h4v2h4v5h-4v-3h-4v-2h-4V8h-6v2H9v2H5v3H1z"/><path fill="#86b69b" d="M5 15h4v-2h4v-2h6v2h4v2h4v14H5z"/><path fill="#27353d" d="M9 18h4v4H9zm10 0h4v4h-4zm-5 5h4v6h-4z"/></svg><span>Arnold <b>HQ</b></span></a>
+<nav class="studio-modes" aria-label="Режим штабу"><a href="#hq" data-mode-link="office" aria-current="page"><svg class="ic"><use href="#i-layer"/></svg>Офіс</a><a href="#admin" data-mode-link="admin"><svg class="ic"><use href="#i-board"/></svg>Адмінка</a></nav>
+<span id="shellSignal" class="studio-signal" data-state="pending" aria-label="Черга: з’єднання ще не підтверджено"><i aria-hidden="true"></i><span>З’єднання…</span></span>
+</div></header>
+<main id="main" class="studio-main" tabindex="-1">
+<section id="tab-hq" data-view="hq" aria-label="Піксельний офіс"><h1 class="sr-only">Піксельний офіс Арнольда</h1><div id="officeRoom"></div></section>
+<div id="adminShell" class="container" hidden>
+<nav class="admin-sections" aria-label="Розділи адміністрування"><a href="#admin" data-tab="admin">Огляд</a><a href="#assign" data-tab="assign">Доручення</a><a href="#tasks" data-tab="tasks">Завдання</a><a href="#projects" data-tab="projects">Проєкти</a><a href="#files" data-tab="files">Файли</a><a href="#day" data-tab="day">План</a><a href="#journal" data-tab="journal">Журнал</a><a href="#team" data-tab="team">Команда</a></nav>
+<div class="masthead"><div class="mast-copy"><p class="eyebrow"><span class="signal-line"></span> АДМІНКА ШТАБУ</p><h1 id="pageTitle">Робочий штаб<span>.</span></h1><p class="mast-summary" id="pageSummary">Живий офіс, справжні задачі, видимі результати.</p></div>
+<div class="mast-tools"><form id="globalSearch" role="search" autocomplete="off"><svg class="ic"><use href="#i-search"/></svg><label class="sr-only" for="searchBox">Пошук у штабі</label><input id="searchBox" type="search" placeholder="Пошук у штабі" aria-controls="searchLayer" aria-expanded="false" maxlength="160"><kbd aria-hidden="true">/</kbd><div id="searchLayer" class="search-layer" hidden><div id="searchStatus" role="status"></div><div id="searchHits"></div></div></form><button class="update-btn" id="openUpdate" title="Як оновити знімок проєктів"><svg class="ic"><use href="#i-sync"/></svg><span>Оновити проєкти</span></button></div></div>
+<section id="tab-assign" data-view="assign" aria-label="Черга й створення доручень" hidden><div class="office-work-grid"><section class="panel assignment-panel"><div id="officeAssignments"></div></section><section class="panel assignment-panel"><div id="officeJobs"></div></section></div>
+</section>
+<section id="tab-team" data-view="team" aria-label="Історія команди" hidden><div class="panel agent-panel"><div class="section-head"><div class="section-identity"><span class="section-icon purple"><svg class="ic"><use href="#i-chip"/></svg></span><div><p class="overline">CREW / 02</p><h2>Історія команди</h2></div></div><span class="section-meta">Останній знімок</span></div><div id="agentCards" class="agent-grid"></div></div></section>
+<section id="tab-admin" data-view="admin" aria-label="Огляд штабу" hidden>
+<div class="dispatch-box"><div><p class="overline">РОБОТА КОМАНДИ</p><h2>Доручення фахівцям</h2><p>Створи завдання, перевір його стан або відкрий готовий результат.</p></div><a class="dispatch-link" href="#assign">Відкрити чергу <svg class="ic"><use href="#i-arr"/></svg></a></div>
+<div class="dashboard-grid"><div class="main-column">
+<section class="panel board-panel"><div class="section-head"><div class="section-identity"><span class="section-icon blue"><svg class="ic"><use href="#i-board"/></svg></span><div><p class="overline">WORKFLOW / 03</p><h2>Дошка завдань</h2></div></div><a class="section-link" href="#tasks" aria-label="Усі завдання">Усі завдання <svg class="ic"><use href="#i-arr"/></svg></a></div><div id="board"></div></section>
+</div><aside class="rail-column" aria-label="План, проєкти та події"><section class="panel summary-panel"><div class="section-head"><div class="section-identity"><span class="section-icon teal"><svg class="ic"><use href="#i-grid"/></svg></span><div><p class="overline">OVERVIEW</p><h2>Огляд штабу</h2></div></div></div><div id="metrics" class="metrics"></div><div class="snapshot"><span class="snapshot-dot"></span><span id="snapshotLabel">Знімок даних</span></div></section>
+<section class="panel rail-panel"><div class="section-head"><div class="section-identity"><span class="section-icon gold"><svg class="ic"><use href="#i-day"/></svg></span><h2>Планувальник</h2></div><a href="#day" class="icon-link" aria-label="Відкрити планувальник"><svg class="ic"><use href="#i-ne"/></svg></a></div><div id="planner"></div></section>
+<section class="panel rail-panel"><div class="section-head"><div class="section-identity"><span class="section-icon blue"><svg class="ic"><use href="#i-project"/></svg></span><h2>Проєкти</h2></div><a href="#projects" class="icon-link" aria-label="Усі проєкти"><svg class="ic"><use href="#i-ne"/></svg></a></div><div id="projects"></div></section>
+<section class="panel rail-panel"><div class="section-head"><div class="section-identity"><span class="section-icon purple"><svg class="ic"><use href="#i-log"/></svg></span><h2>Останні події</h2></div><a class="icon-link" href="#journal" aria-label="Увесь журнал"><svg class="ic"><use href="#i-ne"/></svg></a></div><div id="journal"></div></section></aside></div></section>
+<section id="tab-tasks" class="tab-view full-panel panel" data-view="tasks" aria-label="Завдання" hidden><div class="section-head"><div><p class="overline">WORKFLOW</p><h2>Дошка завдань</h2></div><a class="section-link" href="#assign">Доручення з офісу <svg class="ic"><use href="#i-arr"/></svg></a></div><p class="board-origin">Тут знімок проєктів і особисті справи цього браузера. Завдання, надіслані фахівцям, зберігаються у спільній черзі доручень.</p><div id="boardFull"></div></section>
+<section id="tab-projects" class="tab-view full-panel panel" data-view="projects" aria-label="Проєкти" hidden><div class="section-head"><div><p class="overline">PROJECTS</p><h2>Каталог проєктів</h2></div></div><div id="projectsFull"></div></section>
+<section id="tab-files" class="tab-view full-panel panel" data-view="files" aria-label="Файли" hidden><div class="section-head"><div><p class="overline">LIBRARY</p><h2>Бібліотека файлів</h2></div></div><div id="files"></div></section>
+<section id="tab-day" class="tab-view full-panel panel" data-view="day" aria-label="Планувальник" hidden><div class="section-head"><div><p class="overline">PLANNER</p><h2>Планувальник</h2></div></div><div id="plannerFull"></div></section>
+<section id="tab-journal" class="tab-view full-panel panel" data-view="journal" aria-label="Журнал" hidden><div class="section-head"><div><p class="overline">LOGBOOK</p><h2>Стрічка подій</h2></div></div><div id="journalFull"></div></section>
+<footer class="app-foot"><span><span class="foot-brand">A/HQ</span> Особистий робочий простір</span><span>Проєкти зі знімка · доручення із серверної черги</span></footer></div>
+</main>
+<dialog id="shellDialog" class="hq-dialog"><div class="dialog-wrap"><div class="dialog-top"><span id="dlgEyebrow" class="overline"></span><button type="button" class="dialog-x" aria-label="Закрити" id="closeDialog"><svg class="ic"><use href="#i-cross"/></svg></button></div><h2 id="dlgTitle"></h2><p id="dlgText"></p><div id="dlgExtra"></div></div></dialog>
+<noscript><p>Щоб переглядати дані штабу й переходити між розділами, увімкни JavaScript.</p></noscript>
+</body></html>

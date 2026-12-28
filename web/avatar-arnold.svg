@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 144" role="img" aria-label="Арнольд — координатор">
+<defs>
+<linearGradient id="a-fur" x2="1" y2=".9"><stop stop-color="#e1f6ac"/><stop offset=".48" stop-color="#99d76f"/><stop offset="1" stop-color="#57976d"/></linearGradient>
+<linearGradient id="a-dark" x2="1" y2=".8"><stop stop-color="#85c66b"/><stop offset="1" stop-color="#396b61"/></linearGradient>
+<linearGradient id="a-jacket" x2="1" y2=".75"><stop stop-color="#688c86"/><stop offset="1" stop-color="#354c5a"/></linearGradient>
+</defs>
+<g stroke="#303e47" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<!-- fluffy raised tail -->
+<path fill="url(#a-dark)" d="M65 111c12-6 23-18 18-35-1-4-4-5-5-2l-4-5-1 7-4-3 1 10-4-2 2 8-7 10-7 8z"/>
+<path fill="#b0de83" stroke="none" d="M72 88q5-5 4-15l3 3q5 14-5 24l-8 6z"/>
+<!-- tiny legs, large furry paws -->
+<path fill="url(#a-fur)" d="M34 108l12 1-1 18 4 6-7 3-18-2c-1-4 4-6 9-8l-1-10zM53 108l12-1 1 17 6 4 1 5-10 3-13-4 3-6-2-10z"/>
+<path fill="none" stroke="#5d9871" stroke-width="1.2" d="m30 132 2-3m5 4 1-3m22 3-1-3m7 2-2-3"/>
+<!-- body and fluffy chest -->
+<path fill="url(#a-fur)" d="M32 75q8-11 21-7 15 3 18 15l-1 22-6 12-4-2-5 4-6-2-7 2-4-4-7 1-4-12 1-17z"/>
+<path fill="#e6efb3" stroke="none" d="M40 76q9 5 18-1l2 20-4 14-8 6-10-8-3-17z"/>
+<path fill="url(#a-jacket)" d="M37 74l-10 7-5 18 7 9 11 6 4-13-2-17zm20-1 13 8 5 18-6 10-12 5-3-12 4-19z"/>
+<path fill="#8fbb96" stroke-width="1.2" d="m39 74 7 12-7 8-8-13zm19-1-5 12 7 8 9-12z"/>
+<circle cx="37" cy="102" r="1.7" fill="#e2cc81" stroke-width=".7"/>
+<path fill="#d8e38a" d="m50 84 4 6-5 9-4-8z" stroke-width="1"/>
+<!-- paws and clipboard -->
+<path fill="url(#a-jacket)" d="M27 82c-8 1-11 5-12 13l6 9 8-1 5-7zm43-2c7 4 10 12 10 19l-7 7-10-5-3-11z"/>
+<path fill="url(#a-fur)" d="M21 98l8-2 7 6-2 5-5-1-4 3-6-4zM70 97l8-1 2 5-5 8-7 0-4-5z"/>
+<path fill="#43505d" d="m29 94 18-8 16 20-20 10z"/>
+<path fill="#d6e8c7" d="m31 92 16-7 14 17-18 10z"/>
+<path fill="#a7c8b8" d="m37 89 9-4 4 4-10 4z" stroke-width=".7"/>
+<path stroke="#6c9e8a" stroke-width="1.25" d="m41 97 10-3m-7 7 11-3m-8 7 10-4"/>
+<path fill="url(#a-fur)" d="M30 99q2-3 5-1l4 4-4 4-6-2z"/>
+<!-- tufted ears and head -->
+<path fill="url(#a-fur)" d="M18 33C16 26 16 12 17 7c9 1 22 11 25 15l5-3 5 2 6-4-3-3 8 1C70 9 76 5 80 5l4 22-2 11c8 5 9 11 6 14l-6-2 4 8-6-2 1 8-6-3-3 9-7-3-5 6-7-3-5 6-6-5-9 1-3-6-6 3-4-8-5 2 2-8-5-1 5-7c-5-2-7-7-3-10z"/>
+<path fill="#e7b6ac" stroke-width="1.2" d="M20 11c7 4 12 9 15 13l-12 7zM77 10l4 16-15-1z"/>
+<path fill="#c4ec97" stroke="none" d="M27 24c6-3 10-8 13-5l-3 4 12-2-4 5 8-3 8 1-3 4 10-4-5 5 8 2-2 5-36 1z"/>
+<path fill="#5d9c6f" opacity=".85" stroke="none" d="M79 37q12 11 5 17l-5-2 4 8-7-3-2 8-7-2-6 7-8-2 7-5q17-10 19-26z"/>
+<!-- glasses, fluffy muzzle and friendly cat expression -->
+<path fill="#eaf7c4" stroke="none" d="M32 45q9-9 17 1 8-9 17-3l-4 15-12 6-13-5z"/>
+<path fill="#e9f8d6" fill-opacity=".78" stroke="#41545a" stroke-width="1.8" d="M23 37q8-4 20-1l1 12q-8 7-17 0zm28 0q12-5 22 0l-2 11q-10 7-19-1z"/>
+<path fill="none" stroke="#41545a" stroke-width="1.8" d="M44 40q4-2 8 0m-29 0-7-1m57 1 7-3"/>
+<ellipse cx="35" cy="42" rx="2.8" ry="3.7" fill="#385057" stroke="none"/><ellipse cx="62" cy="42" rx="2.8" ry="3.7" fill="#385057" stroke="none"/>
+<path fill="none" stroke="#548960" stroke-width="1.2" d="M30 33q5-2 9-1m17 0q5-3 10 0"/>
+<path fill="#ab7f83" d="M45 51q4 1 8 0l-4 4z" stroke-width=".9"/>
+<path fill="none" stroke="#6b7865" stroke-width="1.2" d="M49 55v2q-4 5-9 0m9 0q5 4 9-1"/>
+<path fill="none" stroke="#8ab66d" stroke-width="1.2" d="m27 53 9 1m-10 3 8 1m29-4 10-1m-8 5 8-1"/>
+<!-- compact headset around ear -->
+<path fill="none" stroke="#384c55" stroke-width="3.1" d="M18 35q-2-15 4-19"/>
+<path fill="#678f86" d="M15 34q4-3 7 0l2 14q-4 5-8 0z"/>
+<path fill="#ceef9e" stroke="none" d="m17 36 4 0 1 9-3 2z"/>
+<path fill="none" stroke="#45626a" stroke-width="2.3" d="M19 47q3 11 16 12"/>
+<ellipse cx="36" cy="59" rx="4" ry="2.4" fill="#4a6870" stroke-width="1"/>
+</g></svg>

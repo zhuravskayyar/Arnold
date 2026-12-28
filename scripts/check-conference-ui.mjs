@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {conferenceView} from '../web/inc-conference.js';
+const jobs=[{id:'a',title:'Current',status:'running',updatedAt:'2026-03-16T00:00:00Z'},{id:'b',title:'Other',status:'done'}],workers=[{jobId:'a',role:'mira',stage:'review',status:'running'},{jobId:'b',role:'bit',stage:'work',status:'running'}];
+const at='2026-03-16T00:00:02Z';
+const messages=[{id:'z',jobId:'a',role:'mira',at,stage:'review',text:'Second.'},{id:'a',jobId:'b',role:'bit',at,text:'Not this task.'},{id:'y',jobId:'a',role:'noks',at,stage:'work',text:'First.'},{id:'q',jobId:'a',role:'intruder',at,text:'No.'},{id:'f',role:'sova',at,text:'Unscoped.'}];
+const state={connected:true,jobs,workers,messages};
+const v=conferenceView(state);assert.equal(v.job.id,'a');assert.equal(v.phase,'Перевірка');assert.equal(v.live,true);assert.deepEqual(v.lines.map(x=>x.text),['First.','Second.']);assert.deepEqual(v.roster.map(x=>[x.role,x.active]),[['noks',false],['mira',true]]);
+const old=conferenceView(state,'b');assert(!old.live);assert.equal(old.phase,'Завершено');assert.equal(old.lines.length,1);assert(!old.roster.some(w=>w.active));
+const offline=conferenceView({...state,connected:false});assert.equal(offline.source,'offline');assert(!offline.live);assert(!offline.roster.some(w=>w.active));
+assert.deepEqual(conferenceView({...state,workers:[],messages:[]}).roster,[]);assert.equal(conferenceView({...state,jobs:[]}).job,null);assert.equal(conferenceView(state,'missing').job.id,'a');
+assert.equal(conferenceView({...state,messages:[...messages,...messages]}).lines.length,2);
+assert.equal(conferenceView({...state,jobs:[{id:'q',title:'Next',status:'queued'}]}).source,'queued');
+console.log('conference UI: live, chronology, job isolation, participant evidence, archive, empty, stale and reconnect selection OK');

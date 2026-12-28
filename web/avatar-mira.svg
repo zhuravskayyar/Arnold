@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 144" role="img" aria-label="Міра — дизайнерка">
+<defs>
+<linearGradient id="m-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2c1"/><stop offset="1" stop-color="#d79785"/></linearGradient>
+<linearGradient id="m-hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a26458"/><stop offset=".48" stop-color="#70413c"/><stop offset="1" stop-color="#392d35"/></linearGradient>
+<linearGradient id="m-jacket" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#b5eee3"/><stop offset=".55" stop-color="#5cae9c"/><stop offset="1" stop-color="#347363"/></linearGradient>
+<linearGradient id="m-skirt" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#da9692"/><stop offset="1" stop-color="#875a76"/></linearGradient>
+</defs>
+<g stroke="#313044" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+<!-- head silhouette and loose bob -->
+<path fill="url(#m-hair)" d="M29 12C38 5 54 4 65 13c14 10 16 24 11 44l-9 10-12-6-21 7-11-8c-5-13-7-35 6-48Z"/>
+<path fill="#422f3d" stroke="none" d="M24 37c-2 17 2 24 7 28l7-1c-4-8-4-15-2-29zM65 35c1 14 2 22-4 30l8 1 4-9 1-15z"/>
+<!-- legs and socks -->
+<path fill="url(#m-skin)" d="M37 99l11 1-1 22-2 6-9 1-1-8zM53 99l10-1 0 21 2 8-10 2-3-7z"/>
+<path fill="#eadce3" d="M35 119l11 1v10l-11 0zM54 120l10-1 3 11-11 1z"/>
+<path fill="#483c57" d="M34 128c4 1 8 1 12-1l2 5c1 3-2 4-10 4l-10-1c-2-1 2-6 6-7zM56 128l9-2 7 5c1 3-5 4-13 4h-5c-1-2 0-5 2-7z"/>
+<path fill="none" stroke="#ad95b3" d="m31 133 13 1m13-1 11-1"/>
+<!-- skirt and torso -->
+<path fill="url(#m-skirt)" d="M35 83c8-3 19-2 29-1l6 19c-6 7-30 7-40 1z"/>
+<path fill="none" stroke="#9e6580" stroke-width="1.15" d="m43 91-2 12m14-13 4 13"/>
+<path fill="#f3e7d8" d="M37 51c9-3 17-3 23 0l6 33c-7 6-24 6-32 1Z"/>
+<path fill="url(#m-skin)" d="M40 43h15l1 11c-2 6-11 7-16 0z"/>
+<path fill="url(#m-jacket)" d="M38 51 27 57l5 22-2 13c3 2 8 2 12 1l1-34-4-8zM59 51l14 7-7 20 1 13c-5 2-8 1-12 0l-2-32z"/>
+<path fill="#deeee4" stroke-width="1.1" d="m37 51 4 13-7-4-3 2 1-7zm22 0-5 12 7-3 4 1-2-6z"/>
+<path fill="url(#m-jacket)" d="M30 58c-2-1-7 0-9 6l-5 19c-1 5 4 8 8 5l8-10-2-8z"/>
+<path fill="url(#m-skin)" d="M18 82c-4 4-1 9 2 8l13-8-3-5z"/>
+<path fill="url(#m-jacket)" d="M72 59c3 0 6 6 8 12l1 12-9 2-7-14z"/>
+<path fill="url(#m-skin)" d="m72 78 7 3c1 4-2 7-6 7l-9-5 2-5z"/>
+<!-- artist's sketchpad and stylus -->
+<path fill="#54677b" d="m31 80 22-9 17 12-23 13z"/>
+<path fill="#cadce0" d="m31 76 22-8 17 12-23 11z"/>
+<path fill="#eef1de" stroke="none" d="m35 77 19-6 12 9-20 8z"/>
+<path fill="#e69f92" stroke="none" d="m39 78 10-4 3 2-10 4z"/>
+<path fill="#75aba3" stroke="none" d="m44 83 11-5 4 2-11 5z"/>
+<path fill="none" stroke="#715e87" stroke-width="1.8" d="m24 87 20-10"/>
+<path fill="url(#m-skin)" d="M23 81c2-3 5-2 6 0l3 2c1 3-4 6-7 4z"/>
+<!-- face -->
+<path fill="url(#m-skin)" d="M31 19c4-8 14-13 24-10 15 3 18 14 17 25 0 12-10 21-20 22-12 2-23-8-25-20-2-7 0-12 4-17Z"/>
+<path fill="#a96c63" stroke="none" d="M68 28c1 14-4 21-13 25 9-1 18-9 18-18z"/>
+<path fill="url(#m-hair)" d="M26 30c-5-18 17-26 30-22 13 2 22 13 18 27l-5 4-3-17c-8 0-18-5-22-9-1 7-8 12-13 14l-2 9-4-6z"/>
+<path stroke="#db9d89" stroke-width="1.45" fill="none" d="M31 19c5-7 13-10 21-9m4 0c7 2 12 6 15 13M34 17c3-2 6-4 9-4"/>
+<path fill="url(#m-skin)" d="M27 32c-7-4-8 7-2 11l4 0"/>
+<circle cx="27" cy="43" r="2" fill="#e8bd78" stroke-width=".8"/>
+<!-- expressive eyes -->
+<path fill="none" d="M35 28c3-2 5-2 8-1m11 1c3-2 6-2 9 0"/>
+<path fill="#fff6e8" stroke="none" d="M34 34q4-6 10-1-1 6-7 4zM53 33q4-5 10 0-1 6-7 5z"/>
+<ellipse cx="39" cy="34" rx="2.55" ry="3.1" fill="#425e5d" stroke="none"/>
+<ellipse cx="58" cy="34" rx="2.55" ry="3.1" fill="#425e5d" stroke="none"/>
+<path stroke="#584859" fill="none" stroke-width="1.4" d="M34 34q4-6 10-1m9 0q4-5 10 0"/>
+<path stroke="#a97067" fill="none" stroke-width="1.1" d="m49 35-1 5 2 .7m-6 5q6 3 11-1"/>
+<path fill="#df9a8f" stroke="none" d="M30 40c0-2 6-3 8-1s-5 4-8 1m29 0c1-3 6-2 8-1s-3 4-8 1"/>
+</g></svg>

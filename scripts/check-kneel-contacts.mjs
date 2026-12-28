@@ -1,0 +1,8 @@
+import fs from 'node:fs/promises';import {gunzipSync} from 'node:zlib';import * as T from '../web/arnold-three.js';import {instantiateGLB} from '../web/inc-rigged.js';import * as G from '../web/inc-ground.js';import * as U from '../web/inc-upper.js';import * as Y from '../web/inc-yard.js';import {createBehavior} from '../web/inc-behavior.js';
+const people={arnold:'Nestor',leia:'Lin',bit:'Samir',noks:'Oskar',taras:'Daniel',mira:'Maya',sova:'Ivo'},root=new T.Group(),items=new Map(),add=o=>items.set(o.id,o),g=G.buildGround(root,add),u=U.buildUpper(root,add),y=Y.buildYard(root,add);root.updateMatrixWorld(true);
+const results=[];for(const [id,n] of Object.entries(people)){const a=await instantiateGLB(gunzipSync(await fs.readFile(new URL('../web/inc-model-'+n+'.ahq',import.meta.url))),id,async()=>null);root.add(a.group);root.updateMatrixWorld(true);const b=createBehavior({people:new Map([[id,a]]),interactions:items,onBubble:()=>{},onAction:()=>{}});let t=0,settled=0,samples=[];const accepted=b.command(id,'g-lowtable');
+ for(let i=0;i<2000&&settled<40;i++){t+=.10;G.updateGround?.(g,t,.10);U.updateUpper?.(u,t,.10);Y.updateYard?.(y,t,.10);b.update(.10,t);root.updateMatrixWorld(true);const st=b.getStatus()[id];if(st.objectId==='g-lowtable'&&st.phase==='arrive'){
+  settled++;if(settled>=12)samples.push(...Object.values(a.getContactStatus()).filter(x=>x.blend>.94));}else if(settled)break;}
+ results.push({id,accepted,settled,pose:b.getStatus()[id].pose,samples:samples.length,reachable:samples.filter(x=>x.reachable).length,maxError:samples.length?Math.max(...samples.map(x=>x.error)):null,maxNormal:samples.length?Math.max(...samples.map(x=>x.normalError)):null});b.dispose();root.remove(a.group);
+}
+console.log(JSON.stringify(results,null,2));

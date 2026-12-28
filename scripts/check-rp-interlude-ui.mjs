@@ -1,0 +1,23 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createDialogueLedger} from '../web/inc-dialogue-state.js';
+const source=fs.readFileSync(new URL('../web/inc-runtime.js',import.meta.url),'utf8');
+let t=Date.parse('2026-03-16T00:00:00Z'),behaviorQueued=false,interrupts=0,nulled=0,speech=0,sceneArg=null;
+class Clock extends Date{static now(){return t;}}
+const dialogue=createDialogueLedger({now:()=>t}),behavior={hasPendingWork:()=>behaviorQueued,interruptRpSpeech(){interrupts++;},setRpScene(v){sceneArg=v;}},voice={preload(){},shouldHold(){return false;},sync(v){if(v===null)nulled++;else speech++;}};
+const ctx={Date:Clock,dialogue,behavior,voice,netState:{jobs:[{id:'one',status:'running'}]},currentUi:{},bubble:{hidden:false},rpVoiceWaitUntil:0,persistSoon(){},transcript(b){dialogue.record(b);},setRpVoiceWaiting(){}};
+vm.createContext(ctx);vm.runInContext(source.slice(source.indexOf('function onBubble('),source.indexOf('function updateBubble(')),ctx);
+const scene=(id,start)=>({id,topic:'Репетиція',startsAt:start,endsAt:start+12000,lines:[{role:'mira',text:'Вигадана перша репліка',offset:0,duration:6000},{role:'bit',text:'Вигадана друга репліка',offset:6000,duration:6000}]});
+ctx.scenes=[scene('a',t-2000)];
+vm.runInContext('rpScenes=scenes;rpHasSync=true;rpBusy=true;rpServerAllows=true;consumeRp(true)',ctx);
+assert.equal(dialogue.active.b.kind,'rp');assert(dialogue.active.resume);assert.equal(sceneArg.id,'a');
+behaviorQueued=true;vm.runInContext('consumeRp()',ctx);assert.equal(dialogue.active,null);assert.equal(sceneArg,null);assert(nulled>0);assert(interrupts>0);
+behaviorQueued=false;t+=6000;vm.runInContext('consumeRp()',ctx);assert.equal(dialogue.active,null,'do not replay later line from cut interlude');
+ctx.scenes=[scene('b',t-1000)];vm.runInContext('rpScenes=scenes;consumeRp()',ctx);assert.equal(dialogue.active.b.id,'gpt:b:0');
+ctx.report={id:'w1',jobId:'one',roleId:'bit',text:'Реальний звіт',at:new Date(t).toISOString(),kind:'work'};vm.runInContext('onBubble(report);consumeRp()',ctx);assert.equal(dialogue.active,null);assert.equal(dialogue.pending.length,1);assert.equal(sceneArg,null);assert.equal(dialogue.advance(s=>s.length).b.id,'w1');
+ctx.scenes=[scene('c',t)];vm.runInContext('rpScenes=scenes;consumeRp()',ctx);assert.equal(dialogue.active.b.id,'w1','RP cannot interrupt real report');
+t+=10000;dialogue.advance(s=>s.length);vm.runInContext('consumeRp()',ctx);assert.equal(dialogue.active,null,'scene suppressed while actual report playing does not restart');
+ctx.scenes=[scene('d',t)];vm.runInContext('rpScenes=scenes;rpServerAllows=null;consumeRp()',ctx);assert.equal(dialogue.active,null,'old server contract remains conservative during real work');
+ctx.scenes=[scene('e',t)];vm.runInContext('rpScenes=scenes;rpServerAllows=true;consumeRp()',ctx);assert.equal(dialogue.active.b.id,'gpt:e:0');vm.runInContext('rpServerAllows=false;consumeRp()',ctx);assert.equal(dialogue.active,null,'server activity signal preempts RP without work queue');
+console.log('PASS RP interlude UI: actual running job idle authorized, server deny, queued/active real speech preempts, cut RP never restarts, conservative older API');

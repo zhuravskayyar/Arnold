@@ -1,0 +1,19 @@
+/* Local to the navigable office; body remains normally scrollable on the Admin screen. */
+.hq-cam-port.hq-cam-port{overflow:hidden;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;scrollbar-width:none;min-width:0;min-height:0}
+.hq-cam-port::-webkit-scrollbar{display:none}
+.hq-cam-port:focus-visible{outline:2px solid #eead62;outline-offset:-3px}
+.hq-cam-stage.hq-cam-stage{position:absolute;top:0;left:0;transform-origin:0 0;max-width:none;max-height:none;min-width:0;min-height:0;image-rendering:pixelated;transition:none}
+.hq-cam-stage img,.hq-cam-stage canvas{image-rendering:pixelated;-webkit-user-drag:none}
+.hq-cam-port.hq-cam-movable{cursor:grab}
+.hq-cam-port.hq-cam-drag,.hq-cam-port.hq-cam-drag *{cursor:grabbing!important}
+.hq-cam-tools.hq-cam-tools{display:inline-flex;align-items:center;gap:0;box-sizing:border-box;flex-wrap:nowrap;touch-action:manipulation;color:#f6ecda;background:#20212c;border:1px solid #66594f;border-radius:12px;padding:2px;box-shadow:0 3px 0 #12131d8c,0 6px 21px #10101a50;font-family:ui-sans-serif,system-ui,sans-serif}
+.hq-cam-tools .hq-cam-btn{display:inline-grid;place-items:center;appearance:none;-webkit-appearance:none;box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;overflow:hidden;padding:0;border:0;border-radius:8px;cursor:pointer;background:transparent;color:inherit;font:600 22px/1 ui-sans-serif,system-ui,sans-serif;text-shadow:none;touch-action:manipulation}
+.hq-cam-tools .hq-cam-fit{width:auto;padding-inline:8px;border-left:1px solid #59505a;border-right:1px solid #59505a;border-radius:0;font:650 12px/1.1 ui-sans-serif,system-ui,sans-serif}
+.hq-cam-tools .hq-cam-btn:disabled{opacity:.35;cursor:default}
+.hq-cam-tools .hq-cam-btn:focus-visible{outline:2px solid #efb16e;outline-offset:-3px}
+@media(hover:hover){.hq-cam-tools .hq-cam-btn:enabled:hover{background:#403849;color:#fff4db}}
+.hq-cam-tools .hq-cam-btn:active,.hq-cam-tools .hq-cam-btn[aria-pressed=true]{background:#544337}
+.hq-cam-pct{min-width:35px;text-align:center;font:650 11px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#e8c6a6;pointer-events:none}
+.hq-cam-frame:fullscreen,.hq-cam-frame.hq-cam-immersive{box-sizing:border-box!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;background:#151725}
+.hq-cam-frame.hq-cam-immersive{position:fixed!important;inset:0!important;z-index:2147480000!important}
+html.hq-cam-lock,html.hq-cam-lock body{overflow:hidden!important}

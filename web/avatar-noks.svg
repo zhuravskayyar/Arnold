@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 144" role="img" aria-label="Нокс — художник 3D і VFX">
+<defs>
+<linearGradient id="n-skin" x2="1" y2=".8"><stop stop-color="#efbd9a"/><stop offset="1" stop-color="#a66f6e"/></linearGradient>
+<linearGradient id="n-hair" x2="1" y2=".8"><stop stop-color="#59626f"/><stop offset=".7" stop-color="#292f3e"/><stop offset="1" stop-color="#1b2433"/></linearGradient>
+<linearGradient id="n-bomber" x2="1" y2=".85"><stop stop-color="#d4bdf7"/><stop offset=".55" stop-color="#8b77c7"/><stop offset="1" stop-color="#514674"/></linearGradient>
+<linearGradient id="n-crystal" x2="1" y2=".7"><stop stop-color="#d1ffff"/><stop offset=".35" stop-color="#75efdb"/><stop offset="1" stop-color="#7c70e8"/></linearGradient>
+</defs>
+<g stroke="#292c40" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- trousers, asymmetric buckles and sneakers -->
+<path fill="#3a4058" d="M30 91l36-1 3 17-4 21-12-1-4-22-6 22-11 0-3-22z"/>
+<path fill="#5b617b" d="M31 95l10 1-2 13-8-2zm24 6 13-1-1 12-11 1z"/>
+<path stroke="#939bb1" stroke-width="1" fill="none" d="m39 110-2 12m21-5 1 7"/>
+<path fill="#303345" d="m31 127 11-1 4 7-5 3H28l-5-3 2-4zm22 0 12-1 7 7-4 2-15 0z"/>
+<path fill="#71c8d3" stroke-width=".8" d="m25 131 15 1 4-1v3l-4 2H27l-3-2zm29 0 17 0 2 2-4 2-15 1z"/>
+<!-- bomber -->
+<path fill="#2b3549" d="M37 52h24l7 14-3 25-33 1-2-27z"/>
+<path fill="url(#n-skin)" d="M42 41h13l4 12-4 7-10-1-6-6z"/>
+<path fill="#94efdb" stroke-width=".8" d="M39 53l10 6 12-7-1 7-12 8-10-7z"/>
+<path fill="url(#n-bomber)" d="M37 51l-13 5-5 18 8 14 6 8 10-2-1-32zm23-1 12 6 8 14-9 18-8 6-8-1 2-32z"/>
+<path fill="#625379" d="M26 88l17 0v7l-10 2-8-4zM55 89l16-3 1 6-9 3-8-1z"/>
+<path fill="#ded4ef" d="m31 56 4-4 8 13-8-3-6 2zm30-5-6 13 13-7z" stroke-width="1"/>
+<path fill="none" stroke="#554574" d="m33 70-2 12 8-2m24-10 4 10-7 3"/>
+<path fill="#bcead3" d="m33 66 5 2-1 6-6-2z" stroke-width=".7"/>
+<path fill="url(#n-bomber)" d="M25 57c-7 2-10 7-9 16l2 16 10 2 5-10-4-13zm46 0c7 1 11 5 12 12l1 13-8 6-9-12z"/>
+<path fill="#545075" d="m17 84 11-1 0 9-9 1zm55-3 8-4 5 5-6 5z"/>
+<path fill="url(#n-skin)" d="M19 93c-1 6 4 9 7 6l3-5-1-3zM76 85c3 3 7 2 9-1l2-7-6-2-7 6z"/>
+<!-- lit float-prism experiment -->
+<path fill="#a5f9ec" opacity=".17" stroke="none" d="M68 58q10-11 22 0l5 13-8 12-13-2-7-11z"/>
+<path fill="url(#n-crystal)" stroke="#b7f4e3" stroke-width="1.05" d="m81 54 10 13-8 15-10-12z"/>
+<path fill="#578fbd" stroke="none" d="m81 54 1 16 9-3-8 15-1-12-9 0z"/>
+<path fill="#ddfff1" stroke="none" d="m81 54 1 16-9 0z"/>
+<path fill="none" stroke="#81ead5" stroke-width="1.3" d="M69 63q12-8 23 3m-22 8q13 9 24-1"/>
+<!-- hair and face -->
+<path fill="url(#n-skin)" d="M29 18c4-9 14-13 24-12 14 1 23 11 22 26-1 14-10 22-21 23C40 58 29 48 26 34c-1-7-1-11 3-16Z"/>
+<path fill="#af7671" stroke="none" d="M70 25q3 19-13 28 15-4 18-18-1-9-5-10z"/>
+<path fill="url(#n-hair)" d="M27 35l-5-6 1-9 1-11 11 3 3-8 11 5 9-5 15 8 4 12-5 12-4-5-4-12c-8 7-18 8-28 1l-4 11z"/>
+<path fill="#75dbd2" stroke="none" d="m33 10 5 2 5-6 9 4c-4 8-9 12-17 13l-7-3z"/>
+<path fill="none" stroke="#a4f6df" stroke-width="1.1" d="m35 13 4 1 5-4"/>
+<path fill="none" stroke="#838b9d" stroke-width="1.25" d="m55 13 5-4 10 5m-18 4 8-5"/>
+<!-- distinctive ear headset -->
+<path fill="none" stroke="#383848" stroke-width="3.7" d="M23 30C19 7 63 0 75 29"/>
+<path fill="none" stroke="#b29cdd" stroke-width="1.25" d="M21 28c0-20 40-28 52-3"/>
+<path fill="#49415a" d="M20 31q4-5 8-1l2 12q-6 5-9 1zm51-1q6-3 8 4l-1 10-6 2-2-8z"/>
+<path fill="#69ded0" d="m22 34 3-1 2 8-4 1zm52 1 3 0-1 7-3 0z" stroke-width=".7"/>
+<path fill="none" stroke="#574455" stroke-width="1" d="M35 27q5-3 9-1m10 2q6-3 10 0"/>
+<path fill="#fff2db" stroke="none" d="M34 33q5-5 10 0-2 5-7 4zm20 0q5-5 10 0-1 5-7 4z"/>
+<ellipse cx="39" cy="33.5" rx="2.4" ry="3" fill="#527e87" stroke="none"/><ellipse cx="60" cy="33.5" rx="2.4" ry="3" fill="#527e87" stroke="none"/>
+<path fill="none" stroke="#533945" d="M34 33q5-5 10 0m10 0q5-5 10 0"/>
+<path fill="none" stroke="#a8746e" stroke-width="1.1" d="m49 34-1 6 3 1m-8 5q7 4 13-1"/>
+</g></svg>

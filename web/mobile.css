@@ -1,0 +1,115 @@
+/* Arnold HQ | compact touchscreen layout. Desktop styling stays in base.css. */
+@media (max-width: 1039px) {
+  .container, .header-inner, .masthead, .mast-tools,
+  .tab-view, .dashboard-grid, .main-column, .rail-column,
+  .panel, .section-head, .section-identity, .scene-grid, .zone-card, .agent-grid,
+  .hqP-list, .hqP-calendar, .hqP-timeline, .hqP-grow { min-inline-size: 0; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .hqP .hqP-title, .hqP .hqP-desc, .hqP .hqP-agendaTitle { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 759px) {
+  :root { --hq-phone-edge: 16px; --hq-tab-height: 64px; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-block-end: calc(var(--hq-tab-height) + env(safe-area-inset-bottom) + 12px); }
+  body { min-inline-size: 0; padding-block-end: calc(var(--hq-tab-height) + env(safe-area-inset-bottom)); }
+  .container, .header-inner {
+    box-sizing: border-box; inline-size: 100%; max-inline-size: none; margin-inline: auto;
+    padding-inline: max(var(--hq-phone-edge), env(safe-area-inset-left)) max(var(--hq-phone-edge), env(safe-area-inset-right));
+  }
+  /* A containing-block filter on the header would pin the fixed tabs to the header rather than the viewport. */
+  .app-header { position: static; block-size: auto; overflow: visible; transform: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header-inner { position: static; display: flex; justify-content: space-between; gap: 12px; min-block-size: 54px; block-size: auto; }
+  .wordmark { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .wordmark .brand-mark { width: 30px; height: 30px; }
+  .topnav {
+    box-sizing: border-box; position: fixed; z-index: 45; inset: auto 0 0;
+    display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: stretch;
+    gap: 0; margin: 0; width: auto; max-width: none; height: auto; min-height: var(--hq-tab-height);
+    padding: 4px max(3px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left));
+    border: 0; border-top: 1px solid #354450; border-radius: 0; background: #101923;
+    box-shadow: 0 -3px 18px #05080f55; overflow: visible;
+  }
+  .topnav a[data-tab] {
+    box-sizing: border-box; position: relative; display: flex; flex-flow: column nowrap; align-items: center;
+    justify-content: center; gap: 5px; min-width: 0; min-height: 52px; height: auto; margin: 0;
+    padding: 5px 1px; color: #b6c4d2; border: 0; border-radius: 7px;
+    font-family: inherit; font-size: 11px; line-height: 1.15; font-weight: 580; letter-spacing: 0; text-align: center;
+  }
+  .topnav a[data-tab] .ic { flex: 0 0 18px; width: 18px; height: 18px; }
+  .topnav a[data-tab] span { display: block; white-space: normal; }
+  .topnav a[data-tab][aria-current="page"] { color: #86f1de; background: #183330; font-weight: 730; }
+  .topnav a[data-tab][aria-current="page"]::after { content: none; }
+  .masthead { display: flex; flex-direction: column; align-items: stretch; gap: 15px; padding-block: 21px 17px; margin-block: 0; }
+  .mast-copy h1 { font-size: clamp(29px, 6.7vw, 40px); line-height: 1.1; }
+  .mast-copy .mast-summary { font-size: 14px; line-height: 1.45; }
+  .mast-tools { display: grid; grid-template-columns: minmax(0,1fr) max-content; gap: 8px; width: 100%; }
+  #globalSearch { box-sizing: border-box; min-width: 0; width: 100%; height: auto; min-height: 44px; }
+  #globalSearch #searchBox { min-width: 0; width: 100%; min-height: 42px; font-size: 16px; }
+  #globalSearch kbd { display: none; }
+  .update-btn { justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 12px; }
+  .search-layer { max-height: min(45vh, 360px); max-height: min(45dvh, 360px); overflow-y: auto; overscroll-behavior: contain; }
+  #searchLayer button, #searchLayer a { min-block-size: 44px; }
+  .dashboard-grid, .main-column, .rail-column { gap: 14px; }
+  .dashboard-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  .panel { padding: clamp(12px,3.8vw,20px); }
+  .section-head { flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .section-head h2 { font-size: clamp(17px,4.35vw,22px); line-height: 1.22; }
+  .section-head .section-link, .section-head .icon-link { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; }
+  .scene-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .zone-art { width: 100%; }
+  .zone-art img { display: block; max-width: 100%; object-fit: contain; }
+  .zone-caption, .zone-caption > div { min-width: 0; }
+  .zone-caption h3 { overflow-wrap: break-word; }
+  .agent-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .agent-grid:has(> :only-child) { grid-template-columns: minmax(0,1fr); }
+  .agent-grid .agent-role { white-space: normal; }
+  .bHQ-link,.bHQ-reset,.bHQ-select,.bHQ-chip,.bHQ-add,.bHQ-primary,.bHQ-action,.bHQ-danger,.bHQ-close,.hq-dialog .dlg-button { min-height: 44px; }
+  .bHQ-close { min-width: 44px; }
+  .app-toast { bottom: calc(var(--hq-tab-height) + env(safe-area-inset-bottom) + 10px); max-width: calc(100vw - 24px); }
+  .app-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-block: 19px 24px; }
+  .app-foot span { min-inline-size: 0; overflow-wrap: anywhere; }
+  /* The search lists, task editor and dialogs must remain usable with the on-screen keyboard. */
+  .hq-dialog, dialog:modal { box-sizing: border-box; width: min(440px,calc(100% - 24px)); max-width: calc(100% - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+  #closeDialog { min-block-size: 44px; min-inline-size: 44px; }
+  .hqP .hqP-arrow, .hqP .hqP-remove { min-height: 44px; min-width: 44px; }
+  .hqP .hqP-day, .hqP .hqP-link, .hqP .hqP-add, .hqP .hqP-note label { min-height: 44px; }
+  .hqP .hqP-grid { grid-template-columns: repeat(7,minmax(0,1fr)); }
+  .hqP .hqP-input, .hq-dialog :is(input[type="text"],select,textarea) { min-width: 0; font-size: 16px; }
+  :where(.topnav,.panel,.mast-tools,.hq-dialog) :focus-visible { outline: 2px solid #9df9e7; outline-offset: 2px; }
+  :where(.topnav,.panel,.mast-tools,.hq-dialog) :is(button,a,select,label) { touch-action: manipulation; }
+}
+
+@media (max-width: 599px) {
+  .rail-column { grid-template-columns: minmax(0,1fr); }
+  .agent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #globalSearch { position: static; }
+  .mast-tools { position: relative; }
+  #searchLayer { box-sizing: border-box; position: absolute; z-index: 35; inset: calc(100% + 6px) 0 auto; width: 100%; max-width: none; min-width: 0; }
+  .section-head .section-meta { font-size: 11px; }
+}
+@media (max-width: 449px) {
+  :root { --hq-phone-edge: 12px; }
+  .container .panel { padding: 12px; }
+  .scene-grid { gap: 8px; }
+  .scene-grid .zone-art { aspect-ratio: 10 / 7; }
+  .zone-caption { padding: 9px 8px; gap: 3px; }
+  .zone-caption h3 { line-height: 1.2; font-size: clamp(14px,3.8vw,16px); }
+  .zone-caption .zone-launch { width: 16px; height: 16px; flex: 0 0 16px; }
+  .zone-caption .zone-kind { letter-spacing: .035em; font-size: 9px; }
+  .update-btn { padding-inline: 0; }
+  .update-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  :root { --hq-phone-edge: 9px; }
+  .scene-grid { grid-template-columns: minmax(0,1fr); }
+  .scene-grid .zone-card { display: grid; grid-template-columns: 41% minmax(0,1fr); align-items: stretch; }
+  .zone-card .zone-art { min-height: 88px; }
+  .zone-card .zone-caption { align-items: center; padding-inline: 10px; }
+  .topnav a[data-tab] { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  :where(.app-header,.container,.hq-dialog) *, :where(.app-header,.container,.hq-dialog) *::before,
+  :where(.app-header,.container,.hq-dialog) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

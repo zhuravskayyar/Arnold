@@ -1,0 +1,14 @@
+dist/
+site.tar.gz
+
+__pycache__/
+*.pyc
+
+# Provider and access credentials
+.env
+.env.*
+!.env.example
+upload/
+node_modules/
+.vercel/
+.openai/hosting.json
