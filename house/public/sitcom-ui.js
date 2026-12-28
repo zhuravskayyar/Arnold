@@ -41,6 +41,6 @@ export function mountSitcom({onScene,onLine,onPause,ready=true}){
  $('log-toggle').onclick=()=>{log.hidden=!log.hidden;$('log-toggle').setAttribute('aria-expanded',String(!log.hidden));};
  form.onsubmit=e=>{e.preventDefault();stop();token=access.value.trim();if(!token)return;try{sessionStorage.setItem('arnoldAccess',token);}catch{}scene=null;next=null;index=0;episode=0;history=[];lastContext='';pausedLine=null;log.replaceChildren();$('caption').hidden=true;form.hidden=true;resume();};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop('Пауза — вкладка прихована');});
- setStatus(ready?'Готово до запуску.':'3D недоступне, текстовий сценарій доступний.');render();
+ setStatus(ready?'Готово до запуску.':'Статичні ракурси · текстовий сценарій доступний.');render();
  return {stop};
 }

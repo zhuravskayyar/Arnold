@@ -131,8 +131,8 @@ function render(){
 function invalidate(){if(!scheduled&&!failed){scheduled=true;requestAnimationFrame(render);}}
 function measure(){width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight);aspect=width/height;renderResolution();invalidate();}
 function setFloor(v){if(!floors[v])return;floor=v;const f=floors[v];[frustum,pitch,yaw]=f.slice(1);zoom=1;roofOpen=v==='ground'||v==='upper';upstairs.visible=v!=='ground';roofButton.setAttribute('aria-pressed',String(roofOpen));document.body.dataset.floor=v;document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===v)));if(failed)showStill();else invalidate();}
-function showStill(){still.hidden=true;canvas.hidden=true;status.hidden=false;status.textContent='Для перегляду 3D-будинку потрібен WebGL 2. Увімкни апаратне прискорення у браузері та перезавантаж сторінку.';}
-function fallback(){failed=true;document.getElementById('speaker-pin').hidden=true;document.body.dataset.mode='static';for(const b of document.querySelectorAll('.tools button'))b.disabled=true;document.querySelector('.hint').textContent='Статичний огляд · WebGL недоступний';showStill();}
+function showStill(){still.src='./inc-render-'+(floor==='all'?'yard':floor)+'.webp';still.hidden=false;canvas.hidden=true;status.hidden=true;}
+function fallback(){failed=true;document.getElementById('speaker-pin').hidden=true;document.body.dataset.mode='static';for(const b of document.querySelectorAll('.tools button'))b.disabled=true;document.querySelector('.hint').textContent='Статичний огляд · WebGL недоступний';setFloor('ground');showStill();}
 try {
  renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
@@ -156,7 +156,7 @@ canvas.addEventListener('keydown',e=>{const key=e.key;if(!['ArrowLeft','ArrowRig
 const pin=$('speaker-pin'),roleNames={arnold:'Нестор',leia:'Лінь Вей',bit:'Самір',noks:'Оскар',taras:'Даніель',mira:'Мая',sova:'Іво'};
 function updateSpeakerPin(){const actor=people.get(currentSpeaker);if(!actor?.group.visible||failed){pin.hidden=true;return;}const q=actor.group.position.clone();q.y+=2.03;q.project(cam);pin.hidden=q.z>1||Math.abs(q.x)>1||Math.abs(q.y)>1;if(pin.hidden)return;pin.textContent=roleNames[currentSpeaker];pin.style.left=((q.x+1)*width/2)+'px';pin.style.top=((1-q.y)*height/2)+'px';}
 async function loadCast(){
- if(failed){mountSitcom({ready:false});return;}
+ if(failed){mountSitcom({ready:false,onScene:scene=>setFloor(scene.location==='yard'?'yard':'ground')});return;}
  try{
   const loaded=await loadApprovedPeople();
   for(const [id,actor] of loaded.map){people.set(id,actor);root.add(actor.group);const shadow=new T.Mesh(shadeGeom,shadeMat);shadow.scale.set(.7,1,.48);root.add(shadow);movingShadows.set(id,shadow);}
