@@ -16,14 +16,14 @@ export function parseScene(raw){
  const topic=rows.shift().slice(6).trim();const location=rows[0]?.startsWith('PLACE|')?rows.shift().slice(6).trim():'ground';s={topic,location,lines:rows.map(row=>{const i=row.indexOf('|');if(i<1)throw Error('invalid_format');return {role:row.slice(0,i).trim(),text:row.slice(i+1).trim()}})};
  }
   if(!s||typeof s.topic!=='string'||!s.topic.trim()||s.topic.length>100||!Array.isArray(s.lines)||s.lines.length<5||s.lines.length>9)throw Error('invalid_scene');
- if(/[ыэъё]/iu.test(s.topic)||s.lines.some(l=>typeof l?.text==='string'&&/[ыэъё]/iu.test(l.text)))throw Error('invalid_language');
+ if(!/[а-яіїєґ]/iu.test(s.topic)||/[ыэъё]/iu.test(s.topic)||s.lines.some(l=>typeof l?.text==='string'&&(/[ыэъё]/iu.test(l.text)||((l.text.match(/[a-z]{3,}/gi)||[]).length>4))))throw Error('invalid_language');
  const seen=new Set(),roles=new Set(); const lines=s.lines.map(l=>{
  if(!Object.hasOwn(CAST,l?.role)||typeof l.text!=='string'||l.text.trim().length<2||l.text.length>240||seen.has(l.text.trim()))throw Error('invalid_line');
  seen.add(l.text.trim());roles.add(l.role); return {role:l.role,text:l.text.trim()};});if(roles.size<2)throw Error('invalid_cast');return {topic:s.topic.trim(),location:locations.includes(s.location)?s.location:'ground',lines};
 }
 function promptFor(topic,prior){return [
- {role:'system',content:`Ти сценарист оригінального українського ситкому про мешканців стартап-інкубатора. Це вигадка, а не повідомлення про реальну роботу. Пиши виключно природною сучасною українською мовою: жодних російських слів, русизмів, кальок і неприродних формулювань. Використовуй справжні імена з описів ролей, а не службові ID. Персонажі:\n${Object.entries(CAST).map(([k,v])=>k+': '+v).join('\n')}\nСтвори одну причинно пов'язану сцену: конкретна ситуація, несумісні цілі, ескалація, природний поворот або наслідок. Кожна репліка відповідає на попередню, змінює хід подій. Гумор з характерів і ситуації, дружні підколи, інколи доречна лайка, без копіювання чужих реплік. Не змушуй усіх говорити: обери 2–4 персонажів і дай їм кілька реплік, щоб виникла цікава сварка, а не коло формальних звітів. Не повторюй жарти. Уникай надто довгих фраз і канцеляриту. Поверни тільки текст такого формату, без Markdown: перший рядок TOPIC|назва сцени, потім окремий рядок на репліку: arnold|текст репліки (ID кожного персонажа з переліку вище). Не використовуй символ | усередині репліки. Після TOPIC обов’язково напиши PLACE|ground, PLACE|kitchen, PLACE|yard або PLACE|garage, залежно від місця подій. 5–9 коротких реплік до 240 символів, мінімум два різні персонажі. Якщо передано контекст, продовжуй наслідки минулої сцени, збережи незавершені конфлікти, але додай новий сюжетний поворот. Сцена має відбуватися фізично в цьому будинку. Репліки мають бути розмовними, не описами дій, кожна має логічно відповідати на попередню.`},
- {role:'user',content:`Тема: ${topic}\nКонтекст останньої сцени (лише вигадані події): ${prior||'Нова історія.'}`}
+ {role:'system',content:`Ти український сценарист ситкому. Герої:\n${Object.entries(CAST).map(([k,v])=>k+': '+v).join('\n')}\nНапиши рівно 6 коротких реплік (кожна до 120 символів), живою українською без іншомовних фраз. Обери 2–4 героїв. Кожна репліка реагує на попередню, конфлікт наростає; остання — дотепний поворот чи нова проблема. Продовжуй попередні події, не повторюй жарти. Рівно 8 рядків, без пояснень і Markdown. Перший: TOPIC|українська назва. Другий: PLACE|ground (або kitchen, yard, garage). Наступні 6 рядків: ID_героя|репліка. Використовуй лише ID з переліку. Не використовуй | у самій репліці.`},
+ {role:'user',content:`Тема: ${topic}\nПопередні події: ${prior||'Нова історія.'}`}
 ];}
 function pool(env,name){try{const a=JSON.parse(env[name]||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.length>10):[]}catch{return []}}
 export async function generateScene({topic='Нестор обіцяє інвестору демо, але забув попередити команду',prior='',provider='auto'}={},env=process.env,fetcher=fetch){
@@ -34,10 +34,10 @@ export async function generateScene({topic='Нестор обіцяє інвес
   // A rejected credential can be replaced; a rate limit is respected by
   // switching providers or returning an error, never hammering other keys.
   const model=cfg.models[0];
-  const body={model,messages:promptFor(topic,prior),max_tokens:1100,temperature:.82,stream:false};
+  const body={model,messages:promptFor(topic,prior),max_tokens:750,temperature:.72,stream:false};
   if(name==='nvidia')body.chat_template_kwargs={enable_thinking:false};
   for(const key of keys.slice(0,3)){
-    let response;try {response=await fetcher(cfg.url,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(19000)});}catch{last='upstream_network';break;}
+    let response;try {response=await fetcher(cfg.url,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(name==='nvidia'?35000:17000)});}catch{last='upstream_network';break;}
     if(!response.ok){last='upstream_'+response.status;if([401,403].includes(response.status))continue;break;}
     try {const data=await response.json();const scene=parseScene(data.choices?.[0]?.message?.content??'');return {provider:name,model,elapsedMs:Date.now()-start,scene};}
     catch(e){last='upstream_invalid_scene';break;}
