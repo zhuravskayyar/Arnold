@@ -1,7 +1,10 @@
 import * as T from './arnold-three.js';
-import {buildGround} from './inc-ground.js';
+import {loadApprovedPeople} from './inc-rigged.js';
+import {createBehavior} from './inc-behavior.js';
+import {mountSitcom} from './sitcom-ui.js';
+import {buildGround,updateGround} from './inc-ground.js';
 import {buildUpper} from './inc-upper.js';
-import {buildYard} from './inc-yard.js';
+import {buildYard,updateYard} from './inc-yard.js';
 import {applyPixelMaterials,makePixelAtmosphere} from './inc-pixel-style.js';
 
 const $=id=>document.getElementById(id),canvas=$('canvas'),status=$('status'),roofButton=$('cut'),still=$('still');
@@ -14,6 +17,7 @@ applyPixelMaterials(root);makePixelAtmosphere(scene);
 root.traverse(o=>{if(o.userData.wall||o.userData.roof)drawable.push(o);});
 const floors={all:[[7,1.4,10],30,.68,-.76],ground:[[6.1,.8,5.7],18,.88,-.76],upper:[[8,3.8,5.8],16,.88,-.76],yard:[[8,.5,17.4],17,.88,.64]};
 let renderer=null,post=null,width=1,height=1,aspect=1,floor='all',roofOpen=false,zoom=1,yaw=-.76,pitch=.68,frustum=30,scheduled=false,failed=false;
+const people=new Map();let behavior=null,currentSpeaker=null,playingScene=null;
 const target=new T.Vector3(),cam=new T.OrthographicCamera(-12,12,10,-10,.1,220),pixelSize=1,mobile=matchMedia('(pointer:coarse)').matches;
 const shadowN=32,shadowBytes=new Uint8Array(shadowN*shadowN*4);
 for(let y=0;y<shadowN;y++)for(let x=0;x<shadowN;x++){const i=(y*shadowN+x)*4,dx=2*(x+.5)/shadowN-1,dy=2*(y+.5)/shadowN-1;shadowBytes[i]=shadowBytes[i+1]=shadowBytes[i+2]=255;shadowBytes[i+3]=Math.round(255*Math.pow(Math.max(0,1-dx*dx-dy*dy),2.4));}
@@ -121,18 +125,19 @@ function render(){
  target.set(...f[0]);const dist=57;
  cam.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);
  cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld();applyShell();
- drawScene();status.hidden=true;document.body.dataset.ready='true';
+ for(const [id,actor] of people){const q=actor.group.position;const visible=floor!=='ground'||q.y<.10||(q.x>9.6&&q.x<11.4&&q.z>.5&&q.z<5.7&&q.y<3.19);actor.group.visible=visible;const shadow=movingShadows.get(id);shadow.visible=visible;shadow.position.set(q.x,q.y+.057,q.z);}
+ drawScene();status.hidden=true;document.body.dataset.ready='true';updateSpeakerPin();
 }
 function invalidate(){if(!scheduled&&!failed){scheduled=true;requestAnimationFrame(render);}}
 function measure(){width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight);aspect=width/height;renderResolution();invalidate();}
 function setFloor(v){if(!floors[v])return;floor=v;const f=floors[v];[frustum,pitch,yaw]=f.slice(1);zoom=1;roofOpen=v==='ground'||v==='upper';upstairs.visible=v!=='ground';roofButton.setAttribute('aria-pressed',String(roofOpen));document.body.dataset.floor=v;document.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===v)));if(failed)showStill();else invalidate();}
 function showStill(){still.hidden=true;canvas.hidden=true;status.hidden=false;status.textContent='Для перегляду 3D-будинку потрібен WebGL 2. Увімкни апаратне прискорення у браузері та перезавантаж сторінку.';}
-function fallback(){failed=true;document.body.dataset.mode='static';for(const b of document.querySelectorAll('.tools button'))b.disabled=true;document.querySelector('.hint').textContent='Статичний огляд · WebGL недоступний';showStill();}
+function fallback(){failed=true;document.getElementById('speaker-pin').hidden=true;document.body.dataset.mode='static';for(const b of document.querySelectorAll('.tools button'))b.disabled=true;document.querySelector('.hint').textContent='Статичний огляд · WebGL недоступний';showStill();}
 try {
  renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
  try{makePost();renderer.compile(postScene,postCam);}catch(e){disposePost();}
- document.body.dataset.mode='3d';setFloor('all');measure();
+ document.body.dataset.mode='3d';setFloor('ground');measure();
  new ResizeObserver(measure).observe(canvas);
 }catch(e){console.warn('WebGL unavailable',e);fallback();}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
@@ -147,3 +152,25 @@ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),others=[...pointers].filter(([id])=>id!==e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(others.length){const p=others[0][1],a=Math.hypot(old[0]-p[0],old[1]-p[1]),b=Math.hypot(e.clientX-p[0],e.clientY-p[1]);if(a>5)changeZoom(b/a);}else{yaw-=(e.clientX-old[0])*.007;pitch=clamp(pitch+(e.clientY-old[1])*.006,.15,1.5);invalidate();}});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
 canvas.addEventListener('keydown',e=>{const key=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(key))return;e.preventDefault();if(key==='ArrowLeft')yaw+=.15;if(key==='ArrowRight')yaw-=.15;if(key==='ArrowUp')pitch=clamp(pitch+.1,.15,1.5);if(key==='ArrowDown')pitch=clamp(pitch-.1,.15,1.5);if(key==='+')changeZoom(1.2);if(key==='-')changeZoom(1/1.2);invalidate();});
+
+const pin=$('speaker-pin'),roleNames={arnold:'Нестор',leia:'Лінь Вей',bit:'Самір',noks:'Оскар',taras:'Даніель',mira:'Мая',sova:'Іво'};
+function updateSpeakerPin(){const actor=people.get(currentSpeaker);if(!actor?.group.visible||failed){pin.hidden=true;return;}const q=actor.group.position.clone();q.y+=2.03;q.project(cam);pin.hidden=q.z>1||Math.abs(q.x)>1||Math.abs(q.y)>1;if(pin.hidden)return;pin.textContent=roleNames[currentSpeaker];pin.style.left=((q.x+1)*width/2)+'px';pin.style.top=((1-q.y)*height/2)+'px';}
+async function loadCast(){
+ if(failed){mountSitcom({ready:false});return;}
+ try{
+  const loaded=await loadApprovedPeople();
+  for(const [id,actor] of loaded.map){people.set(id,actor);root.add(actor.group);const shadow=new T.Mesh(shadeGeom,shadeMat);shadow.scale.set(.7,1,.48);root.add(shadow);movingShadows.set(id,shadow);}
+  if(people.size){behavior=createBehavior({people,interactions});}
+  document.body.dataset.modelsLoaded=String(people.size);
+  document.body.dataset.modelErrors=String(loaded.errors.length);
+ }catch(e){console.warn('Characters unavailable',e);document.body.dataset.modelErrors='7';}
+ mountSitcom({
+  ready:people.size===7,
+  onScene:scene=>{playingScene=scene;currentSpeaker=null;behavior?.setRpScene(scene,null);setFloor(scene.location==='yard'?'yard':'ground');},
+  onLine:(line,seconds)=>{if(!playingScene)return;currentSpeaker=line.role;behavior?.interruptRpSpeech();behavior?.setRpScene(playingScene,line.role);behavior?.restoreSpeech({kind:'rp',roleId:line.role,text:line.text,id:playingScene.id+'-'+Date.now()},seconds);invalidate();},
+  onPause:()=>{currentSpeaker=null;behavior?.interruptRpSpeech();behavior?.setRpScene(playingScene,null);pin.hidden=true;}
+ });
+ if(people.size<7)$('scene-status').textContent=people.size+' із 7 мешканців завантажено. Текст доступний.';
+ if(behavior){let last=performance.now();const tick=now=>{if(!behavior)return;requestAnimationFrame(tick);if(document.hidden||failed){last=now;return;}const delta=now-last;if(delta<1000/30-1)return;const dt=Math.min(.10,delta/1000);last=now;try{behavior.update(dt,now/1000);updateGround(downstairs,now/1000,dt);updateYard(yard,now/1000,dt);invalidate();}catch(e){document.body.dataset.animationError='true';console.warn('Animation failed',e);behavior=null;} };requestAnimationFrame(tick);}
+}
+void loadCast();
